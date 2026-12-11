@@ -82,7 +82,8 @@
   "Sesam": "Sesame",
   "Erdnüsse": "Peanuts",
   "Senf": "Mustard",
-  "Gluten (Haferflocken)": "Gluten (oats)"
+  "Gluten (Haferflocken)": "Gluten (oats)",
+  "Nüsse": "Tree nuts"
  },
  "zutaten": {
   "Apfelmark": "Apple purée",
@@ -270,7 +271,16 @@
   "Oregano (getrocknet)": "Oregano (dried)",
   "Thymian (getrocknet)": "Thyme (dried)",
   "Salz und Pfeffer": "Salt and pepper",
-  "Brokkoli": "Broccoli"
+  "Brokkoli": "Broccoli",
+  "Körniger Frischkäse": "Cottage cheese",
+  "Geröstete Mandel ungesüßt, Mandelmilch": "Almond milk, unsweetened",
+  "Himbeere": "Raspberries",
+  "Chiasamen": "Chia seeds",
+  "Puddingpulver mit Vanillegeschmack": "Vanilla pudding powder",
+  "Vanilleextrakt-Zubereitung Bio-Bourbon": "Vanilla extract, organic Bourbon",
+  "Pistazien, gehackt": "Pistachios, chopped",
+  "Blattspinat tiefgefroren": "Leaf spinach, frozen",
+  "Vollkorntoastbrot": "Wholemeal toast bread"
  },
  "rezepte": {
   "rezept-apfel-buchweizen-pancakes": {
@@ -561,6 +571,32 @@
     "Add the tomato: stir in the tomato paste and roast it for 1–2 minutes. This gives a more intense, slightly sweet taste.",
     "Deglaze: deglaze with the vegetable stock. Add the tomatoes and the dried herbs (oregano, thyme).",
     "Give it time: let the sauce simmer gently over low heat with the lid slightly open for at least 30 minutes so that it becomes nice and thick. Finally, season generously with salt and pepper."
+   ]
+  },
+  "rezept-cheesecake-overnight-oats-mit-kornigem-frischkase": {
+   "name": "Cheesecake Overnight Oats with Cottage Cheese",
+   "schritte": [
+    "Stir the cottage cheese, skyr, almond milk, vanilla extract and vanilla pudding powder until creamy.",
+    "Mix the oats and chia seeds into the cream.",
+    "Lightly crush the raspberries and fold them in.",
+    "Divide the mixture between two jars and chill overnight.",
+    "Before serving, top the overnight oats with the maple syrup and chopped pistachios.",
+    "Enjoy your meal!"
+   ]
+  },
+  "rezept-gemuseomelett-mit-kornigem-frischkase-und-vollkorntoast": {
+   "name": "Vegetable Omelette with Cottage Cheese and Wholemeal Toast",
+   "schritte": [
+    "Prepare the vegetables: Cut the tomato into small pieces.",
+    "If using frozen spinach, let it thaw briefly or add it straight to the pan.",
+    "Heat the pan: Heat the oil in a small pan.",
+    "Lightly fry the spinach and tomatoes in it for 2–3 minutes.",
+    "Add the eggs: Crack the eggs into the pan.",
+    "Cook over medium heat until set, as fried eggs, scrambled eggs or set eggs with vegetables – whatever you prefer.",
+    "Season with salt, pepper and any spices you like.",
+    "Prepare the cottage cheese: Season it with herbs or a little lemon juice, if you like.",
+    "Toast the bread: Toast the wholemeal toast slices in the toaster until golden brown.",
+    "Serve everything: Arrange the egg and vegetable mixture, the cottage cheese and the bread slices on a plate – done!\nEnjoy your meal!"
    ]
   }
  }
