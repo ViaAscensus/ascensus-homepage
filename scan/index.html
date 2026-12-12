@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scan | ASCENSUS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1c1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1c1a;color:#f5f3ee;font-family:Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.switch{display:flex;gap:8px;padding:10px 16px 14px}
+.switch button{font:inherit;font-size:14px;letter-spacing:1px;color:#a19d92;background:transparent;border:1px solid #3a3e36;border-radius:999px;padding:9px 18px;min-height:40px;cursor:pointer}
+.switch button[aria-pressed="true"]{color:#1b1c1a;background:#b59a5d;border-color:#b59a5d}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="stage">
+  <img id="kontakt" src="qr-kontakt.png" alt="QR-Code: Kontakt von Patrick Spengler direkt speichern">
+  <img id="karte" src="qr-karte.png" alt="QR-Code: Visitenkarte von Patrick Spengler öffnen" hidden>
+</main>
+<nav class="switch" aria-label="QR-Code wählen">
+  <button type="button" id="b-kontakt" aria-pressed="true">Kontakt speichern</button>
+  <button type="button" id="b-karte" aria-pressed="false">Meine Karte</button>
+</nav>
+<script>
+(function(){
+  var k=document.getElementById('kontakt'),c=document.getElementById('karte'),
+      bk=document.getElementById('b-kontakt'),bc=document.getElementById('b-karte');
+  function show(w){
+    var isK=(w!=='karte');
+    k.hidden=!isK;c.hidden=isK;
+    bk.setAttribute('aria-pressed',isK);bc.setAttribute('aria-pressed',!isK);
+  }
+  bk.onclick=function(){show('kontakt')};
+  bc.onclick=function(){show('karte')};
+  if(location.hash==='#karte')show('karte');
+  var lock=null;
+  function keepAwake(){
+    try{
+      if('wakeLock' in navigator){
+        navigator.wakeLock.request('screen').then(function(l){lock=l}).catch(function(){});
+      }
+    }catch(e){}
+  }
+  keepAwake();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible')keepAwake();
+  });
+})();
+</script>
+</body>
+</html>
