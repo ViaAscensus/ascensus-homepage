@@ -1456,7 +1456,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     stop();
     if (!motion.matches && !paused) timer = setInterval(() => {
       if (!document.hidden) go(index + 1);
-    }, 5000);
+    }, 15000);
   }
 
   bl.querySelectorAll('.bl-arrow').forEach(b => b.addEventListener('click', () => go(index + Number(b.dataset.dir))));
