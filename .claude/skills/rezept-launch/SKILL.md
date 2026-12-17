@@ -92,7 +92,8 @@ Der Skill ändert **nur**:
 - `tools/rezepte-en.json`
 - `tools/slug-map.json` — **nur neue Einträge anhängen**, bestehende nie ändern
   (sonst brechen Live-URLs)
-- `tools/reihenfolge.json` — nur den neuen Slug anhängen
+- `tools/reihenfolge.json` — nur den neuen Slug ganz oben einsetzen (nicht
+  anhängen)
 - `sitemap.xml` — nie von Hand, nur über den Generator
 
 `tools/pruefe-rezepte.py`, `tools/build-rezepte.py` und `tools/rezept-bilder.py`
@@ -111,7 +112,10 @@ Marketing-Agenten. Würde der Generator etwas außerhalb dieser Grenze ändern:
 #    sonst backt build-rezepte.py die alten Werte in die Seite ein
 
 # 3. ID + Slug in tools/slug-map.json eintragen (anhängen),
-#    Slug in tools/reihenfolge.json ergänzen (anhängen)
+#    Slug in tools/reihenfolge.json ganz oben einsetzen (nicht anhängen) --
+#    neue Rezepte stehen oben. Mehrere neue Rezepte aus einem Paket: alle an
+#    den Anfang, in Paketreihenfolge (das zuerst genannte Rezept = Position 1),
+#    bereits veröffentlichte Rezepte bleiben darunter in ihrer Reihenfolge.
 #    -- erst danach kann der Teaserbild-Schritt das Rezept finden --
 
 # 4. Teaserbilder, nur für die neu eingetragenen Slugs:
@@ -134,6 +138,9 @@ python3 tools/build-rezepte.py --check     # Vorschau
 python3 tools/build-rezepte.py             # schreibt die Seiten
 #    Meldet er "OHNE ENGLISCHE FASSUNG" für eines der freigegebenen Rezepte:
 #    STOPP, Übersetzung in tools/rezepte-en.json nachtragen.
+#    Danach prüfen: stehen die ersten n Einträge in tools/reihenfolge.json
+#    genau den n neu veröffentlichten Rezepten, in Paketreihenfolge? Wenn
+#    nicht: STOPP, Patrick fragen.
 
 # 8. Dateigrenze prüfen:
 git status --short
@@ -148,6 +155,8 @@ git diff --stat
 curl -sSI https://ascensus.fit/rezept-<slug>.html | head -1      # 200
 curl -sSI https://ascensus.fit/rezept-<slug>-en.html | head -1   # 200 (falls EN existiert)
 #    Titel und Nährwerte/Portion gegen das Paket vergleichen.
+#    rezepte.html und rezepte-en.html zeigen die neuen Rezepte als erste
+#    Kacheln. Das Ergebnis steht im Schritt REZEPT-LAUNCH.
 ```
 
 ## 6. Stopp-Punkte (kein Merge, Meldung an Patrick, `claude_auftrag` bleibt gesetzt)
@@ -161,6 +170,8 @@ curl -sSI https://ascensus.fit/rezept-<slug>-en.html | head -1   # 200 (falls EN
   Rezepte.
 - `tools/build-rezepte.py` meldet eine fehlende englische Fassung für eines
   der freigegebenen Rezepte.
+- Die ersten Einträge in `tools/reihenfolge.json` sind nach dem Generator-Lauf
+  nicht genau die neu veröffentlichten Rezepte in Paketreihenfolge.
 - Eine Datei außerhalb der Dateigrenze (Abschnitt 4) wäre betroffen.
 - Ein Befehl aus CLAUDE.md/`tools/README.md` schlägt fehl oder ein Zugang fehlt.
 

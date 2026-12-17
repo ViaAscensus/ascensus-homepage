@@ -44,7 +44,7 @@ erzeugt über *Impersonate* in der PocketBase-Oberfläche. PocketBase erwartet d
 | `rezept-template.html` | Seitengerüst mit `{{PLATZHALTER}}` |
 | `slug-map.json` | PocketBase-ID → Dateiname. **Nicht ändern**, sonst brechen URLs. |
 | `grundrezepte.json` | die beiden Saucen ohne DB-Datensatz |
-| `reihenfolge.json` | Reihenfolge der Kacheln auf `rezepte.html` |
+| `reihenfolge.json` | Reihenfolge der Kacheln auf `rezepte.html`. Neueste Rezepte zuerst. |
 | `rezepte-en.json` | englische Texte (Name, Schritte, Wörterbücher). **Von Hand gepflegt**, nicht aus PocketBase. |
 
 ## Ein neues Rezept veröffentlichen
@@ -53,7 +53,8 @@ erzeugt über *Impersonate* in der PocketBase-Oberfläche. PocketBase erwartet d
    zur Zutatenliste (besonders `Vegan` / `Vegetarisch` / `Glutenfrei`).
 2. Foto als `rezept-<slug>.jpg` (1200×900) und `rezept-<slug>-og.png` ablegen.
    Fehlt das Foto, wird die Seite ohne Bild gebaut.
-3. ID und Slug in `slug-map.json` eintragen, Slug in `reihenfolge.json` ergänzen.
+3. ID und Slug in `slug-map.json` eintragen, Slug in `reihenfolge.json` ganz
+   oben einsetzen (neue Rezepte stehen oben, mehrere in Paketreihenfolge).
 4. `python3 tools/build-rezepte.py` ausführen und das Ergebnis committen.
 
 ## Englische Fassung
