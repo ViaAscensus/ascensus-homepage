@@ -305,18 +305,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sand);outline-offse
    gestalteten Nachbarn (#bald, #wissen) absetzt, statt im selben
    Weiß-auf-Offwhite-Rhythmus unterzugehen. */
 #stimmen{background:var(--paper)}
-.reviews-grid{display:grid;gap:1.6rem;margin-top:2rem}
-@media(min-width:760px){.reviews-grid{grid-template-columns:repeat(2,1fr);gap:1.8rem}}
-.review{
-  border:1px solid var(--line);border-top:3px solid var(--sand);background:var(--offwhite);
-  padding:2rem 1.8rem;display:flex;flex-direction:column;gap:.9rem;position:relative;
+/* Be-Like-Slider: zwei Karten ab 760 px, sonst eine. Ohne JavaScript
+   scrollt die Leiste mit Einrasten, mit JavaScript (.js) gleitet der Track. */
+.bl{margin-top:2rem;--pv:1;--gap:1.5rem;--i:0}
+@media(min-width:760px){.bl{--pv:2}}
+.bl-viewport{overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px}
+.bl-viewport:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+.bl-track{display:flex;gap:var(--gap)}
+.bl-slide{
+  flex:0 0 calc((100% - (var(--pv) - 1) * var(--gap)) / var(--pv));
+  scroll-snap-align:start;display:flex;
 }
-.review-lead{font-weight:700;color:var(--olive);font-size:1.15rem}
-.review-quote{font-style:italic;font-size:1.05rem;line-height:1.6;color:var(--ink)}
-.review cite{
-  font-style:normal;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink-40);margin-top:auto;padding-top:.4rem;
+.bl.js .bl-viewport{overflow:hidden;scroll-snap-type:none}
+.bl.js .bl-track{
+  transition:transform .5s ease;
+  transform:translateX(calc(var(--i) * -1 * ((100% - (var(--pv) - 1) * var(--gap)) / var(--pv) + var(--gap))));
 }
+.bl-card{
+  width:100%;border:1px solid var(--sand);border-radius:12px;background:var(--offwhite);
+  padding:24px;display:flex;flex-direction:column;gap:.9rem;
+}
+.bl-title{
+  font-size:.95rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);
+}
+.bl-lead{font-weight:700;color:var(--olive);font-size:1.15rem}
+.bl-list{list-style:none}
+.bl-list li{position:relative;padding-left:1.2rem;margin-bottom:.6rem;line-height:1.5}
+.bl-list li:last-child{margin-bottom:0}
+.bl-list li::before{
+  content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sand);
+}
+.bl-quote{font-style:italic;font-size:1.05rem;line-height:1.6;color:var(--ink)}
+.bl-list + .bl-quote{margin-top:auto;padding-top:.4rem}
+.bl-controls{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:1.4rem}
+.bl-arrow,.bl-dot{
+  min-width:44px;min-height:44px;border:0;background:transparent;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;color:var(--olive);
+}
+.bl-arrow{width:44px;height:44px;border:1px solid var(--olive);border-radius:50%;transition:background .2s,color .2s}
+.bl-arrow:hover{background:var(--olive);color:var(--offwhite)}
+.bl-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-dot::before{
+  content:"";width:10px;height:10px;border-radius:50%;
+  border:1px solid var(--sand);background:transparent;transition:background .2s;
+}
+.bl-dot[aria-current="true"]::before{background:var(--sand)}
+.bl-dot[hidden]{display:none}
+.bl-arrow:focus-visible,.bl-dot:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.bl:not(.js) .bl-controls{display:none}
+@media(prefers-reduced-motion:reduce){.bl.js .bl-track{transition:none}}
 
 /* ---------- Über ---------- */
 .about-grid{display:grid;gap:2.6rem;align-items:start}
@@ -1030,17 +1067,64 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sand);outline-offse
   <div class="wrap reveal">
     <p class="eyebrow">What clients say</p>
     <h2>No theory — real change</h2>
-    <div class="reviews-grid">
-      <blockquote class="review">
-        <p class="review-lead">Worth every cent!</p>
-        <p class="review-quote">“After years of dieting, thanks to practical, everyday-friendly coaching I have finally changed my eating for good. No strict bans, but a sustainable concept that fits perfectly into office life.”</p>
-        <cite>Paul, 43</cite>
-      </blockquote>
-      <blockquote class="review">
-        <p class="review-lead">Knowledge instead of rigid rules!</p>
-        <p class="review-quote">“No standard plans, no bans: instead of rigid rules there was real understanding of nutrition. The adjustments came naturally – today I give up some things entirely voluntarily, because I know what's good for my body.”</p>
-        <cite>Laura, 38</cite>
-      </blockquote>
+    <div class="bl" id="be-like" role="region" aria-roledescription="Slider" aria-label="Be Like: client experiences">
+      <div class="bl-viewport" tabindex="0" aria-label="Cards, browse with the arrow keys">
+        <div class="bl-track">
+          <!-- data-ref: M01 (Marc's consent is on file, date in the client record) -->
+          <div class="bl-slide" data-ref="M01">
+            <article class="bl-card">
+              <h3 class="bl-title">Be Like: Marc</h3>
+              <ul class="bl-list">
+                <li>From 106 to 99.5 kg – the weight loss came almost entirely from fat</li>
+                <li>Waist down 6.7 cm</li>
+                <li>BMI below 30 for the first time in a long time</li>
+                <li>Muscle kept, while training went up to around 230 minutes a week – thanks to all the extra energy</li>
+                <li>Eating more than before – no crash diet, no bans</li>
+              </ul>
+              <p class="bl-quote">“I feel better, I'm more comfortable in my own body and I have much more energy than before. I'm looking forward to continuing to work with Patrick.”</p>
+            </article>
+          </div>
+          <!-- data-ref: S01 (Patrick, own entry; translation of the German card, to be proofread by Patrick) -->
+          <div class="bl-slide" data-ref="S01">
+            <article class="bl-card">
+              <h3 class="bl-title">Be Like: Patrick</h3>
+              <ul class="bl-list">
+                <li>17 kg less, kept off for a year</li>
+                <li>Muscle gain: +10%</li>
+                <li>VO2max: from 36 to 48</li>
+                <li>10 km: from 1:06 to 49:29 within a year</li>
+              </ul>
+              <p class="bl-quote">“I now understand my nutrition properly and can use it deliberately for my goals. I like looking in the mirror now and I feel fitter and ready for my athletic goals.”</p>
+            </article>
+          </div>
+          <div class="bl-slide">
+            <article class="bl-card">
+              <h3 class="bl-title">Be Like: Paul</h3>
+              <p class="bl-lead">Worth every cent!</p>
+              <p class="bl-quote">“After years of dieting, thanks to practical, everyday-friendly coaching I have finally changed my eating for good. No strict bans, but a sustainable concept that fits perfectly into office life.”</p>
+            </article>
+          </div>
+          <div class="bl-slide">
+            <article class="bl-card">
+              <h3 class="bl-title">Be Like: Laura</h3>
+              <p class="bl-lead">Knowledge instead of rigid rules!</p>
+              <p class="bl-quote">“No standard plans, no bans: instead of rigid rules there was real understanding of nutrition. The adjustments came naturally – today I give up some things entirely voluntarily, because I know what's good for my body.”</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="bl-controls">
+        <button type="button" class="bl-arrow" data-dir="-1" aria-label="Previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="bl-dot" aria-label="Show card 1"></button>
+        <button type="button" class="bl-dot" aria-label="Show card 2"></button>
+        <button type="button" class="bl-dot" aria-label="Show card 3"></button>
+        <button type="button" class="bl-dot" aria-label="Show card 4"></button>
+        <button type="button" class="bl-arrow" data-dir="1" aria-label="Next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
     </div>
     <p style="margin-top:2rem">
       <a class="wissen-all" href="bewertung-en.html">Your experience counts — leave a review →</a>
@@ -1279,6 +1363,70 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 } else {
   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 }
+
+// Be Like slider: always advances by one card
+(function(){
+  const bl = document.getElementById('be-like');
+  if (!bl) return;
+  const viewport = bl.querySelector('.bl-viewport');
+  const slides = bl.querySelectorAll('.bl-slide');
+  const dots = bl.querySelectorAll('.bl-dot');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = window.matchMedia('(min-width: 760px)');
+  let index = 0, timer = null, paused = false;
+
+  const perView = () => wide.matches ? 2 : 1;
+  const positions = () => slides.length - perView() + 1;
+
+  function render(){
+    const n = positions();
+    index = Math.max(0, Math.min(index, n - 1));
+    bl.style.setProperty('--i', index);
+    dots.forEach((d, k) => {
+      d.hidden = k >= n;
+      if (k === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    slides.forEach((s, k) => {
+      const visible = k >= index && k < index + perView();
+      if (visible) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+    });
+  }
+  function go(k){
+    const n = positions();
+    index = ((k % n) + n) % n;
+    render();
+    restart();
+  }
+  function stop(){ clearInterval(timer); timer = null; }
+  function restart(){
+    stop();
+    if (!motion.matches && !paused) timer = setInterval(() => {
+      if (!document.hidden) go(index + 1);
+    }, 15000);
+  }
+
+  bl.querySelectorAll('.bl-arrow').forEach(b => b.addEventListener('click', () => go(index + Number(b.dataset.dir))));
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  viewport.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+  });
+
+  // Pause while mouse or focus is on the cards
+  const hold = () => { paused = true; stop(); };
+  const release = () => { paused = false; restart(); };
+  viewport.addEventListener('mouseenter', hold);
+  viewport.addEventListener('mouseleave', release);
+  viewport.addEventListener('focusin', hold);
+  viewport.addEventListener('focusout', release);
+
+  wide.addEventListener('change', render);
+  motion.addEventListener('change', restart);
+
+  bl.classList.add('js');
+  render();
+  restart();
+})();
 </script>
 <nav class="asc-bottombar" aria-label="Quick access"><a href="pakete-en.html">Packages</a><a href="rezepte-en.html">Recipes</a><a href="wissen-en.html">Knowledge</a><a class="asc-bottombar-cta" href="https://cal.meetergo.com/ascensus/erstgesprach" target="_blank" rel="noopener" onclick="gtag('event','erstgespraech_klick');">Intro call</a></nav></body>
 </html>
