@@ -10,7 +10,10 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "id": "b2c3d4e5-0001-4000-8000-000000000001",
       "name": "Webhook: Einzelbeitrag",
       "webhookId": "social-publish",
@@ -18,11 +21,21 @@
     },
     {
       "parameters": {
-        "rule": { "interval": [{ "field": "minutes", "minutesInterval": 5 }] }
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
       },
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [0, 240],
+      "position": [
+        0,
+        240
+      ],
       "id": "b2c3d4e5-0002-4000-8000-000000000002",
       "name": "Cron: Faellige Posts",
       "notes": "Prueft alle 5 Minuten, ob geplante Posts faellig sind. Intervall nach Bedarf anpassen."
@@ -33,7 +46,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [208, 0],
+      "position": [
+        208,
+        0
+      ],
       "id": "b2c3d4e5-0003-4000-8000-000000000003",
       "name": "Post-ID aus Webhook lesen"
     },
@@ -47,7 +63,10 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [416, 0],
+      "position": [
+        416,
+        0
+      ],
       "id": "b2c3d4e5-0004-4000-8000-000000000004",
       "name": "Post laden (manuell)",
       "notes": "Credential 'PocketBase Social Token' zuweisen: Header Authorization, Wert = Token aus api_clients/Impersonate, OHNE Bearer-Praefix."
@@ -61,49 +80,87 @@
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "filter", "value": "=status='geplant' && geplant_am <= '{{ $now.toUTC().toISO() }}'" },
-            { "name": "sort", "value": "+geplant_am" },
-            { "name": "perPage", "value": "50" }
+            {
+              "name": "filter",
+              "value": "=status='geplant' && geplant_am <= '{{ $now.toUTC().toISO() }}'"
+            },
+            {
+              "name": "sort",
+              "value": "+geplant_am"
+            },
+            {
+              "name": "perPage",
+              "value": "50"
+            }
           ]
         },
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [208, 240],
+      "position": [
+        208,
+        240
+      ],
       "id": "b2c3d4e5-0005-4000-8000-000000000005",
       "name": "Faellige Posts laden",
       "notes": "Gleiche Credential wie 'Post laden (manuell)'."
     },
     {
       "parameters": {
-        "jsCode": "const items = $json.items || [];\nreturn items.map(p => ({ json: p }));"
+        "jsCode": "// Ein Beitrag pro Lauf. Beitraege, die nur von Hand gehen, werden uebersprungen,\n// damit sie die Warteschlange nicht blockieren.\nconst automatisch = p => {\n  const pl = p.plattformen || [];\n  if (pl.includes('bluesky') && p.format !== 'reel' && !p.ergebnis?.bluesky?.ok) return true;\n  const rest = pl.filter(x => x !== 'bluesky' && !p.ergebnis?.[x]?.ok);\n  return rest.length > 0 && !['reel', 'karussell'].includes(p.format) && !rest.includes('linkedin');\n};\nreturn ($json.items || []).filter(automatisch).slice(0, 1).map(p => ({ json: p }));"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [416, 240],
+      "position": [
+        416,
+        240
+      ],
       "id": "b2c3d4e5-0006-4000-8000-000000000006",
       "name": "Faellige Posts in Einzelpositionen"
     },
     {
       "parameters": {
-        "jsCode": "const post = $json;\nconst MANUELLE_FORMATE = ['reel', 'karussell'];\nconst plattformen = post.plattformen || [];\nconst istManuell = MANUELLE_FORMATE.includes(post.format) || plattformen.includes('linkedin');\nif (istManuell) {\n  const grund = MANUELLE_FORMATE.includes(post.format)\n    ? `Format \"${post.format}\" wird nicht automatisch veroeffentlicht`\n    : 'Beitraege mit LinkedIn werden nicht automatisch veroeffentlicht';\n  return [{ json: { post_id: post.id, manuell: true, grund } }];\n}\nif (plattformen.length === 0) {\n  throw new Error('Post ' + post.id + ' hat keine Plattform ausgewaehlt');\n}\nconst erstesBild = (post.medien && post.medien[0])\n  ? `https://pb.ascensus.fit/api/files/social_posts/${post.id}/${post.medien[0]}`\n  : '';\nreturn plattformen.map(p => ({\n  json: {\n    post_id: post.id,\n    text: post.text || '',\n    bild_url: erstesBild,\n    plattform: p,\n    manuell: false\n  }\n}));"
+        "jsCode": "const post = $json;\nconst MANUELLE_FORMATE = ['reel', 'karussell'];\nconst plattformen = post.plattformen || [];\nif (plattformen.length === 0) {\n  throw new Error('Post ' + post.id + ' hat keine Plattform ausgewaehlt');\n}\nconst bild = name => `https://pb.ascensus.fit/api/files/social_posts/${post.id}/${name}`;\nconst medien = post.medien || [];\nconst item = p => ({ json: { post_id: post.id, text: post.text || '', bild_url: medien[0] ? bild(medien[0]) : '', bild_urls: medien.slice(0, 4).map(bild), plattform: p, manuell: false } });\nconst items = [];\n// Bluesky unabhaengig von den anderen; nie doppelt posten.\nif (plattformen.includes('bluesky') && post.format !== 'reel' && !post.ergebnis?.bluesky?.ok) items.push(item('bluesky'));\nconst rest = plattformen.filter(p => p !== 'bluesky' && !post.ergebnis?.[p]?.ok);\nif (rest.length) {\n  if (MANUELLE_FORMATE.includes(post.format) || rest.includes('linkedin')) {\n    const grund = MANUELLE_FORMATE.includes(post.format)\n      ? `Format \"${post.format}\" wird nicht automatisch veroeffentlicht`\n      : 'Beitraege mit LinkedIn werden nicht automatisch veroeffentlicht';\n    items.push({ json: { post_id: post.id, manuell: true, grund } });\n  } else {\n    rest.forEach(p => items.push(item(p)));\n  }\n}\nreturn items;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [624, 120],
+      "position": [
+        624,
+        120
+      ],
       "id": "b2c3d4e5-0007-4000-8000-000000000007",
       "name": "Plattformen aufteilen",
       "notes": "bild_url ist nur erreichbar, wenn die viewRule der Collection social_posts leer (oeffentlich) ist - siehe tools/social-media-setup.md. Nur das erste Bild wird verwendet, Mehrbild-Alben und Videos sind in dieser Vorlage nicht abgedeckt. Reel/Karussell/LinkedIn werden hier bereits als 'manuell' markiert und laufen nicht in die Plattform-Nodes."
     },
     {
       "parameters": {
-        "conditions": { "options": { "caseSensitive": true, "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $json.manuell }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }], "combinator": "and" },
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.manuell }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [800, 120],
+      "position": [
+        800,
+        120
+      ],
       "id": "b2c3d4e5-0023-4000-8000-000000000023",
       "name": "Nur automatisierte Formate?",
       "notes": "Fuehrt 'manuell'-Posts (Reel/Karussell/LinkedIn) direkt zum Hinweis-Node statt zum Veroeffentlichen - siehe Abschnitt 3.4 der Uebergabe / tools/social-media-setup.md."
@@ -114,7 +171,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1000, 20],
+      "position": [
+        1000,
+        20
+      ],
       "id": "b2c3d4e5-0024-4000-8000-000000000024",
       "name": "Manuell: Hinweis",
       "notes": "Schreibt bewusst nichts in PocketBase zurueck - der Post bleibt unveraendert (Entwurf/Geplant), bis er manuell veroeffentlicht wird. Ist nur erreichbar, wenn der Webhook trotz deaktiviertem Button in social-planer.html direkt aufgerufen wird."
@@ -123,16 +183,96 @@
       "parameters": {
         "rules": {
           "values": [
-            { "conditions": { "options": { "caseSensitive": true, "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $json.plattform }}", "rightValue": "facebook", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "outputKey": "facebook" },
-            { "conditions": { "options": { "caseSensitive": true, "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $json.plattform }}", "rightValue": "instagram", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "outputKey": "instagram" },
-            { "conditions": { "options": { "caseSensitive": true, "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $json.plattform }}", "rightValue": "linkedin", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "outputKey": "linkedin" }
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.plattform }}",
+                    "rightValue": "facebook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "facebook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.plattform }}",
+                    "rightValue": "instagram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "instagram"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.plattform }}",
+                    "rightValue": "linkedin",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "linkedin"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.plattform }}",
+                    "rightValue": "bluesky",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "bluesky"
+            }
           ]
         },
         "options": {}
       },
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
-      "position": [832, 120],
+      "position": [
+        832,
+        120
+      ],
       "id": "b2c3d4e5-0008-4000-8000-000000000008",
       "name": "Nach Plattform"
     },
@@ -142,7 +282,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1040, -120],
+      "position": [
+        1040,
+        -120
+      ],
       "id": "b2c3d4e5-0009-4000-8000-000000000009",
       "name": "Facebook: Request vorbereiten",
       "notes": "FACEBOOK_PAGE_ID durch die eigene Facebook-Seiten-ID ersetzen."
@@ -156,11 +299,20 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
-        "options": { "response": { "response": { "neverError": true } } }
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [1248, -120],
+      "position": [
+        1248,
+        -120
+      ],
       "id": "b2c3d4e5-0010-4000-8000-000000000010",
       "name": "Facebook: Senden",
       "notes": "Credential 'Meta Graph Access Token' (Query Auth, Parametername access_token) zuweisen."
@@ -171,7 +323,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1456, -120],
+      "position": [
+        1456,
+        -120
+      ],
       "id": "b2c3d4e5-0011-4000-8000-000000000011",
       "name": "Facebook: Antwort auswerten"
     },
@@ -181,18 +336,41 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1040, 120],
+      "position": [
+        1040,
+        120
+      ],
       "id": "b2c3d4e5-0012-4000-8000-000000000012",
       "name": "Instagram: Vorbereiten"
     },
     {
       "parameters": {
-        "conditions": { "options": { "caseSensitive": true, "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $json.hatBild }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }], "combinator": "and" },
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.hatBild }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [1248, 120],
+      "position": [
+        1248,
+        120
+      ],
       "id": "b2c3d4e5-0013-4000-8000-000000000013",
       "name": "Instagram: Bild vorhanden?"
     },
@@ -205,11 +383,20 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ image_url: $json.bild_url, caption: $json.text }) }}",
-        "options": { "response": { "response": { "neverError": true } } }
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [1456, 60],
+      "position": [
+        1456,
+        60
+      ],
       "id": "b2c3d4e5-0014-4000-8000-000000000014",
       "name": "Instagram: Container erstellen",
       "notes": "INSTAGRAM_USER_ID durch die eigene Instagram-Business-Account-ID ersetzen. Gleiche Credential wie Facebook: Senden."
@@ -220,7 +407,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1664, 60],
+      "position": [
+        1664,
+        60
+      ],
       "id": "b2c3d4e5-0015-4000-8000-000000000015",
       "name": "Instagram: Container-ID lesen"
     },
@@ -233,11 +423,20 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ creation_id: $json.creation_id }) }}",
-        "options": { "response": { "response": { "neverError": true } } }
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [1872, 60],
+      "position": [
+        1872,
+        60
+      ],
       "id": "b2c3d4e5-0016-4000-8000-000000000016",
       "name": "Instagram: Veroeffentlichen",
       "notes": "INSTAGRAM_USER_ID ersetzen. Wird bei abgebrochenem Container trotzdem durchlaufen - Ergebnis-Auswertung danach filtert das ab."
@@ -248,7 +447,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2080, 60],
+      "position": [
+        2080,
+        60
+      ],
       "id": "b2c3d4e5-0017-4000-8000-000000000017",
       "name": "Instagram: Antwort auswerten"
     },
@@ -258,7 +460,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1456, 200],
+      "position": [
+        1456,
+        200
+      ],
       "id": "b2c3d4e5-0018-4000-8000-000000000018",
       "name": "Instagram: Fehler (kein Bild)"
     },
@@ -271,22 +476,34 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ author: 'urn:li:organization:LINKEDIN_ORG_ID', lifecycleState: 'PUBLISHED', specificContent: { 'com.linkedin.ugc.ShareContent': { shareCommentary: { text: $json.text }, shareMediaCategory: 'NONE' } }, visibility: { 'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC' } }) }}",
-        "options": { "response": { "response": { "neverError": true } } }
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [1040, 360],
+      "position": [
+        1040,
+        360
+      ],
       "id": "b2c3d4e5-0019-4000-8000-000000000019",
       "name": "LinkedIn: Senden",
       "notes": "LinkedIns Posting-API ist seit 2023 stark eingeschraenkt (Member-Posting braucht i.d.R. Partner-Zugang zur Community Management API, Organisations-Posting die 'w_organization_social'-Berechtigung einer freigeschalteten App). Vor Nutzung pruefen, ob der eigene App-Zugang das erlaubt - sonst bleibt der 'Text kopieren'-Button im Frontend der verlaessliche Weg. LINKEDIN_ORG_ID ersetzen, Credential 'LinkedIn Access Token' (Header Auth, Authorization: Bearer ...) zuweisen."
-      },
+    },
     {
       "parameters": {
         "jsCode": "const post_id = $('Plattformen aufteilen').first().json.post_id;\nif ($json.error) {\n  return [{ json: { post_id: $json.__post_id || post_id, plattform: 'linkedin', ok: false, fehler: 'LinkedIn-API nicht verfuegbar oder Berechtigung fehlt - Beitrag manuell posten (Text-kopieren-Button nutzen).' } }];\n}\nreturn [{ json: { post_id, plattform: 'linkedin', ok: true, url: null } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1248, 360],
+      "position": [
+        1248,
+        360
+      ],
       "id": "b2c3d4e5-0020-4000-8000-000000000020",
       "name": "LinkedIn: Antwort auswerten"
     },
@@ -296,7 +513,10 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [2288, 120],
+      "position": [
+        2288,
+        120
+      ],
       "id": "b2c3d4e5-0021-4000-8000-000000000021",
       "name": "Ergebnis zusammenfuehren"
     },
@@ -313,50 +533,404 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [2496, 120],
+      "position": [
+        2912,
+        280
+      ],
       "id": "b2c3d4e5-0022-4000-8000-000000000022",
       "name": "Status in PocketBase speichern",
       "notes": "Gleiche Credential wie 'Post laden (manuell)'."
+    },
+    {
+      "id": "bsky-anmelden",
+      "name": "Bluesky: Anmelden",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1040,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://bsky.social/xrpc/com.atproto.server.createSession",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "notes": "Credential 'Bluesky App-Passwort' (Custom Auth) zuweisen - siehe tools/social-media-setup.md."
+    },
+    {
+      "id": "bsky-posten",
+      "name": "Bluesky: Posten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        520
+      ],
+      "parameters": {
+        "jsCode": "// Postet einen Beitrag auf Bluesky. Das App-Passwort liegt nur in der Credential\n// des Nodes \"Bluesky: Anmelden\", hier kommt nur der Sitzungs-Token an.\nconst session = $json;\nconst post = $('Plattformen aufteilen').all().map(i => i.json).find(p => p.plattform === 'bluesky');\nconst API = 'https://bsky.social/xrpc/';\nconst MAX_BILD = 1000000;\nconst ergebnis = (ok, url, fehler) => [{ json: { post_id: post.post_id, plattform: 'bluesky', ok, url, fehler } }];\nconst http = options => this.helpers.httpRequest(options);\n\nfunction zeichen(t) {\n  if (typeof Intl !== 'undefined' && Intl.Segmenter) return [...new Intl.Segmenter('de').segment(t)].length;\n  return [...t].length;\n}\n\n// Links und Hashtags sind nur anklickbar, wenn ihre Byte-Positionen mitgeschickt werden.\nfunction facetten(t) {\n  const liste = [];\n  const byte = i => Buffer.byteLength(t.slice(0, i), 'utf8');\n  const add = (start, teil, feature) => liste.push({ index: { byteStart: byte(start), byteEnd: byte(start + teil.length) }, features: [feature] });\n  for (const m of t.matchAll(/https?:\\/\\/[^\\s]+/g)) {\n    const url = m[0].replace(/[.,;:!?)]+$/, '');\n    add(m.index, url, { $type: 'app.bsky.richtext.facet#link', uri: url });\n  }\n  for (const m of t.matchAll(/(^|\\s)(#[\\p{L}\\p{N}_]+)/gu)) {\n    add(m.index + m[1].length, m[2], { $type: 'app.bsky.richtext.facet#tag', tag: m[2].slice(1) });\n  }\n  return liste;\n}\n\nfunction masse(b) {\n  if (b.length > 24 && b.toString('ascii', 1, 4) === 'PNG') return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };\n  if (b[0] === 0xff && b[1] === 0xd8) {\n    let i = 2;\n    while (i + 9 < b.length && b[i] === 0xff) {\n      const m = b[i + 1];\n      if (m >= 0xc0 && m <= 0xc3) return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };\n      i += 2 + b.readUInt16BE(i + 2);\n    }\n  }\n  return null;\n}\n\nasync function laden(url) {\n  const r = await http({ method: 'GET', url, encoding: 'arraybuffer', returnFullResponse: true });\n  const typ = String(r.headers['content-type'] || 'image/jpeg').split(';')[0];\n  return { daten: Buffer.from(r.body), typ };\n}\n\nasync function hochladen(bild) {\n  const r = await http({\n    method: 'POST', url: API + 'com.atproto.repo.uploadBlob', body: bild.daten, json: false,\n    headers: { Authorization: 'Bearer ' + session.accessJwt, 'Content-Type': bild.typ }\n  });\n  return (typeof r === 'string' ? JSON.parse(r) : r).blob;\n}\n\nfunction meta(html, name) {\n  const tag = (html.match(/<meta\\b[^>]*>/gi) || []).find(t => new RegExp('(property|name)=[\"\\']' + name + '[\"\\']', 'i').test(t));\n  const m = tag && tag.match(/content=(\"([^\"]*)\"|'([^']*)')/i);\n  const wert = m ? (m[2] ?? m[3]) : '';\n  return wert.replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');\n}\n\nasync function vorschau(url) {\n  const html = String(await http({ method: 'GET', url }));\n  const external = { uri: url, title: meta(html, 'og:title') || url, description: meta(html, 'og:description') };\n  const bildUrl = meta(html, 'og:image');\n  if (bildUrl) {\n    try {\n      const bild = await laden(/^https?:/.test(bildUrl) ? bildUrl : new URL(bildUrl, url).href);\n      if (bild.daten.length <= MAX_BILD) external.thumb = await hochladen(bild);\n    } catch (e) { /* Vorschau geht auch ohne Bild */ }\n  }\n  return { $type: 'app.bsky.embed.external', external };\n}\n\ntry {\n  if (!session.accessJwt) return ergebnis(false, null, 'Anmeldung bei Bluesky fehlgeschlagen: ' + (session.message || session.error?.message || 'App-Passwort prüfen'));\n  const text = post.text.trim();\n  if (zeichen(text) > 300) return ergebnis(false, null, 'Text ist für Bluesky zu lang (' + zeichen(text) + '/300 Zeichen).');\n\n  const record = { $type: 'app.bsky.feed.post', text, createdAt: new Date().toISOString(), langs: ['de'] };\n  const facets = facetten(text);\n  if (facets.length) record.facets = facets;\n\n  const bilder = (post.bild_urls || []).slice(0, 4);\n  if (bilder.length) {\n    const images = [];\n    for (const url of bilder) {\n      const bild = await laden(url);\n      if (bild.daten.length > MAX_BILD) return ergebnis(false, null, 'Ein Bild ist größer als 1 MB. Bitte kleiner speichern.');\n      const eintrag = { alt: '', image: await hochladen(bild) };\n      const groesse = masse(bild.daten);\n      if (groesse) eintrag.aspectRatio = groesse;\n      images.push(eintrag);\n    }\n    record.embed = { $type: 'app.bsky.embed.images', images };\n  } else {\n    const link = facets.map(f => f.features[0].uri).find(Boolean);\n    if (link) {\n      try { record.embed = await vorschau(link); } catch (e) { /* Post geht auch ohne Vorschau */ }\n    }\n  }\n\n  const r = await http({\n    method: 'POST', url: API + 'com.atproto.repo.createRecord', json: true,\n    headers: { Authorization: 'Bearer ' + session.accessJwt },\n    body: { repo: session.did, collection: 'app.bsky.feed.post', record }\n  });\n  return ergebnis(true, 'https://bsky.app/profile/' + session.did + '/post/' + r.uri.split('/').pop(), null);\n} catch (e) {\n  return ergebnis(false, null, 'Bluesky: ' + e.message);\n}\n"
+      }
+    },
+    {
+      "id": "stand-laden",
+      "name": "Aktuellen Stand laden",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2496,
+        280
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://pb.ascensus.fit/api/collections/social_posts/records/{{ $json.post_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "notes": "Gleiche Credential wie 'Post laden (manuell)'."
+    },
+    {
+      "id": "status-berechnen",
+      "name": "Status berechnen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2704,
+        280
+      ],
+      "parameters": {
+        "jsCode": "// Jede Plattform meldet sich einzeln - mit dem gespeicherten Stand zusammenlegen,\n// damit ein Ergebnis das andere nicht ueberschreibt.\nconst post = $json;\nconst neu = $('Ergebnis zusammenfuehren').first().json;\nconst ergebnis = { ...(post.ergebnis || {}), ...neu.ergebnis };\nconst ok = (post.plattformen || []).filter(p => ergebnis[p]?.ok).length;\nconst status = ok === (post.plattformen || []).length ? 'veroeffentlicht' : (ok ? 'teilweise_veroeffentlicht' : 'fehler');\nconst fehler = Object.entries(ergebnis).filter(([, e]) => !e.ok).map(([p, e]) => p + ': ' + e.fehler).join(' | ');\nreturn [{ json: { post_id: post.id, status, ergebnis, fehler } }];"
+      }
     }
   ],
   "connections": {
-    "Webhook: Einzelbeitrag": { "main": [[{ "node": "Post-ID aus Webhook lesen", "type": "main", "index": 0 }]] },
-    "Post-ID aus Webhook lesen": { "main": [[{ "node": "Post laden (manuell)", "type": "main", "index": 0 }]] },
-    "Post laden (manuell)": { "main": [[{ "node": "Plattformen aufteilen", "type": "main", "index": 0 }]] },
-    "Cron: Faellige Posts": { "main": [[{ "node": "Faellige Posts laden", "type": "main", "index": 0 }]] },
-    "Faellige Posts laden": { "main": [[{ "node": "Faellige Posts in Einzelpositionen", "type": "main", "index": 0 }]] },
-    "Faellige Posts in Einzelpositionen": { "main": [[{ "node": "Plattformen aufteilen", "type": "main", "index": 0 }]] },
-    "Plattformen aufteilen": { "main": [[{ "node": "Nur automatisierte Formate?", "type": "main", "index": 0 }]] },
+    "Webhook: Einzelbeitrag": {
+      "main": [
+        [
+          {
+            "node": "Post-ID aus Webhook lesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post-ID aus Webhook lesen": {
+      "main": [
+        [
+          {
+            "node": "Post laden (manuell)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post laden (manuell)": {
+      "main": [
+        [
+          {
+            "node": "Plattformen aufteilen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cron: Faellige Posts": {
+      "main": [
+        [
+          {
+            "node": "Faellige Posts laden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Faellige Posts laden": {
+      "main": [
+        [
+          {
+            "node": "Faellige Posts in Einzelpositionen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Faellige Posts in Einzelpositionen": {
+      "main": [
+        [
+          {
+            "node": "Plattformen aufteilen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plattformen aufteilen": {
+      "main": [
+        [
+          {
+            "node": "Nur automatisierte Formate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Nur automatisierte Formate?": {
       "main": [
-        [{ "node": "Manuell: Hinweis", "type": "main", "index": 0 }],
-        [{ "node": "Nach Plattform", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Manuell: Hinweis",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Nach Plattform",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Nach Plattform": {
       "main": [
-        [{ "node": "Facebook: Request vorbereiten", "type": "main", "index": 0 }],
-        [{ "node": "Instagram: Vorbereiten", "type": "main", "index": 0 }],
-        [{ "node": "LinkedIn: Senden", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Facebook: Request vorbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Instagram: Vorbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LinkedIn: Senden",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bluesky: Anmelden",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
-    "Facebook: Request vorbereiten": { "main": [[{ "node": "Facebook: Senden", "type": "main", "index": 0 }]] },
-    "Facebook: Senden": { "main": [[{ "node": "Facebook: Antwort auswerten", "type": "main", "index": 0 }]] },
-    "Facebook: Antwort auswerten": { "main": [[{ "node": "Ergebnis zusammenfuehren", "type": "main", "index": 0 }]] },
-    "Instagram: Vorbereiten": { "main": [[{ "node": "Instagram: Bild vorhanden?", "type": "main", "index": 0 }]] },
+    "Facebook: Request vorbereiten": {
+      "main": [
+        [
+          {
+            "node": "Facebook: Senden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook: Senden": {
+      "main": [
+        [
+          {
+            "node": "Facebook: Antwort auswerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook: Antwort auswerten": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis zusammenfuehren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: Vorbereiten": {
+      "main": [
+        [
+          {
+            "node": "Instagram: Bild vorhanden?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Instagram: Bild vorhanden?": {
       "main": [
-        [{ "node": "Instagram: Container erstellen", "type": "main", "index": 0 }],
-        [{ "node": "Instagram: Fehler (kein Bild)", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Instagram: Container erstellen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Instagram: Fehler (kein Bild)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
-    "Instagram: Container erstellen": { "main": [[{ "node": "Instagram: Container-ID lesen", "type": "main", "index": 0 }]] },
-    "Instagram: Container-ID lesen": { "main": [[{ "node": "Instagram: Veroeffentlichen", "type": "main", "index": 0 }]] },
-    "Instagram: Veroeffentlichen": { "main": [[{ "node": "Instagram: Antwort auswerten", "type": "main", "index": 0 }]] },
-    "Instagram: Antwort auswerten": { "main": [[{ "node": "Ergebnis zusammenfuehren", "type": "main", "index": 0 }]] },
-    "Instagram: Fehler (kein Bild)": { "main": [[{ "node": "Ergebnis zusammenfuehren", "type": "main", "index": 0 }]] },
-    "LinkedIn: Senden": { "main": [[{ "node": "LinkedIn: Antwort auswerten", "type": "main", "index": 0 }]] },
-    "LinkedIn: Antwort auswerten": { "main": [[{ "node": "Ergebnis zusammenfuehren", "type": "main", "index": 0 }]] },
-    "Ergebnis zusammenfuehren": { "main": [[{ "node": "Status in PocketBase speichern", "type": "main", "index": 0 }]] }
+    "Instagram: Container erstellen": {
+      "main": [
+        [
+          {
+            "node": "Instagram: Container-ID lesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: Container-ID lesen": {
+      "main": [
+        [
+          {
+            "node": "Instagram: Veroeffentlichen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: Veroeffentlichen": {
+      "main": [
+        [
+          {
+            "node": "Instagram: Antwort auswerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: Antwort auswerten": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis zusammenfuehren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: Fehler (kein Bild)": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis zusammenfuehren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn: Senden": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn: Antwort auswerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn: Antwort auswerten": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis zusammenfuehren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ergebnis zusammenfuehren": {
+      "main": [
+        [
+          {
+            "node": "Aktuellen Stand laden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bluesky: Anmelden": {
+      "main": [
+        [
+          {
+            "node": "Bluesky: Posten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bluesky: Posten": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis zusammenfuehren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aktuellen Stand laden": {
+      "main": [
+        [
+          {
+            "node": "Status berechnen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status berechnen": {
+      "main": [
+        [
+          {
+            "node": "Status in PocketBase speichern",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   }
 }

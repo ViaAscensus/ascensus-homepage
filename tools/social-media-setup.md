@@ -26,7 +26,7 @@ In der PocketBase-Admin-Oberfläche (`pb.ascensus.fit/_/`) eine neue Collection
 | Feld | Typ | Hinweis |
 |---|---|---|
 | `text` | Text (mehrzeilig) | Beitragstext |
-| `plattformen` | Select, mehrfach | Werte: `instagram`, `facebook`, `linkedin` |
+| `plattformen` | Select, mehrfach | Werte: `instagram`, `facebook`, `linkedin`, `bluesky` |
 | `medien` | Datei, mehrfach | Bilder (jpg/png/webp). Videos sind vorerst nicht unterstützt (siehe unten) |
 | `geplant_am` | Datum | optional – leer heißt „nur Entwurf, kein Termin" |
 | `status` | Select, einfach | Werte: `entwurf`, `geplant`, `veroeffentlicht`, `teilweise_veroeffentlicht`, `fehler`; Default `entwurf` |
@@ -160,3 +160,17 @@ Du sie:
 6. Beiträge mit Format „Reel"/„Karussell" oder mit LinkedIn werden nicht
    automatisch veröffentlicht (siehe Abschnitt 2) – die Karte zeigt dafür
    „Manuell veröffentlichen" statt „Jetzt veröffentlichen".
+
+## 7. Bluesky
+
+1. In Bluesky: Einstellungen → Datenschutz und Sicherheit → App-Passwörter → neu anlegen.
+2. In PocketBase beim Feld `plattformen` den Wert `bluesky` ergänzen und die
+   maximale Anzahl auf 4 setzen.
+3. In n8n eine Credential „Bluesky App-Passwort" vom Typ **Custom Auth** anlegen:
+   `{"body": {"identifier": "ascensus.fit", "password": "<App-Passwort>"}}`
+   und dem Node „Bluesky: Anmelden" zuweisen. „Aktuellen Stand laden" bekommt
+   dieselbe Credential wie „Post laden (manuell)".
+
+Bluesky: höchstens 300 Zeichen, bis zu 4 Bilder (je bis 1 MB), Link-Vorschau nur
+ohne eigene Bilder, keine Videos. Läuft unabhängig von LinkedIn; ein bereits
+erfolgreicher Bluesky-Post wird nicht wiederholt.
