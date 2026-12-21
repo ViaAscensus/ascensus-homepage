@@ -140,7 +140,7 @@
 
   <div id="app" style="display:none;">
     <h1>Social-Media-Planer</h1>
-    <p class="sub">Entwürfe, geplante und veröffentlichte Beiträge für Instagram, Facebook und LinkedIn.</p>
+    <p class="sub">Entwürfe, geplante und veröffentlichte Beiträge für Instagram, Facebook, LinkedIn und Bluesky.</p>
 
     <div id="setupHint" class="setup-hint" style="display:none;">
       Die Collection <code>social_posts</code> ist in PocketBase noch nicht angelegt (oder nicht
@@ -173,12 +173,14 @@
     <form id="postForm">
       <label for="fText">Text</label>
       <textarea id="fText" required maxlength="2200"></textarea>
+      <div id="bskyCount" style="display:none; font-size:0.85rem; margin:-4px 0 10px;" aria-live="polite"></div>
 
       <label>Plattformen</label>
       <div class="checks">
         <label><input type="checkbox" name="plattform" value="instagram"> Instagram</label>
         <label><input type="checkbox" name="plattform" value="facebook"> Facebook</label>
         <label><input type="checkbox" name="plattform" value="linkedin"> LinkedIn</label>
+        <label><input type="checkbox" name="plattform" value="bluesky"> Bluesky</label>
       </div>
 
       <label for="fFormat">Format</label>
@@ -294,7 +296,7 @@
       teilweise_veroeffentlicht: 'Teilweise veröffentlicht', fehler: 'Fehler'
     };
     const FORMAT_LABEL = { kachel: 'Kachel', karussell: 'Karussell', reel: 'Reel', textpost: 'Textpost' };
-    const PLATTFORM_ERLAUBT = ['instagram', 'facebook', 'linkedin'];
+    const PLATTFORM_ERLAUBT = ['instagram', 'facebook', 'linkedin', 'bluesky'];
     const FORMAT_ERLAUBT = ['kachel', 'karussell', 'reel', 'textpost'];
     const MANUELLE_FORMATE = ['reel', 'karussell'];
 
@@ -302,7 +304,16 @@
     // (siehe tools/n8n-social-publish.json und tools/social-media-setup.md) - der
     // "Jetzt veroeffentlichen"-Button wird dafuer gar nicht erst angeboten.
     function istManuellerBeitrag(post){
-      return MANUELLE_FORMATE.includes(post.format) || (post.plattformen || []).includes('linkedin');
+      const plattformen = post.plattformen || [];
+      // Bluesky laeuft unabhaengig von LinkedIn und kann auch Karussells (bis 4 Bilder).
+      if (plattformen.includes('bluesky') && post.format !== 'reel' && !post.ergebnis?.bluesky?.ok) return false;
+      const rest = plattformen.filter(p => p !== 'bluesky' && !post.ergebnis?.[p]?.ok);
+      return rest.length === 0 || MANUELLE_FORMATE.includes(post.format) || rest.includes('linkedin');
+    }
+
+    // Bluesky zaehlt sichtbare Zeichen, ein Emoji ist also ein Zeichen.
+    function bskyLaenge(text){
+      return Intl.Segmenter ? [...new Intl.Segmenter('de').segment(text)].length : [...text].length;
     }
 
     async function ladeBeitraege(){
@@ -354,7 +365,7 @@
           <div class="post-actions">
             <button class="asc-btn asc-btn-secondary asc-btn-small" data-action="bearbeiten">Bearbeiten</button>
             <button class="asc-btn asc-btn-secondary asc-btn-small" data-action="kopieren">Text kopieren</button>
-            ${manuell
+            ${post.status === 'veroeffentlicht' ? '' : manuell
               ? '<span class="badge-manuell" title="Dieses Format/diese Plattform veroeffentlicht n8n nicht automatisch - Text kopieren und manuell posten.">Manuell veröffentlichen</span>'
               : '<button class="asc-btn asc-btn-primary asc-btn-small" data-action="veroeffentlichen">Jetzt veröffentlichen</button>'}
             <button class="asc-btn asc-btn-secondary asc-btn-small" data-action="loeschen">Löschen</button>
@@ -363,7 +374,7 @@
 
         card.querySelector('[data-action="bearbeiten"]').addEventListener('click', () => oeffneModal(post));
         card.querySelector('[data-action="kopieren"]').addEventListener('click', () => kopiereText(post));
-        if (!manuell) {
+        if (!manuell && post.status !== 'veroeffentlicht') {
           card.querySelector('[data-action="veroeffentlichen"]').addEventListener('click', (e) => veroeffentliche(post, e.target));
         }
         card.querySelector('[data-action="loeschen"]').addEventListener('click', () => loesche(post));
@@ -422,6 +433,17 @@
       });
     });
 
+    function zeigeBskyZaehler(){
+      const box = document.getElementById('bskyCount');
+      const an = postForm.querySelector('input[value="bluesky"]').checked;
+      const n = bskyLaenge(document.getElementById('fText').value.trim());
+      box.style.display = an ? 'block' : 'none';
+      box.textContent = `Bluesky: ${n}/300 Zeichen`;
+      box.style.color = n > 300 ? 'var(--error)' : '';
+    }
+    postForm.addEventListener('input', zeigeBskyZaehler);
+    postForm.addEventListener('change', zeigeBskyZaehler);
+
     document.getElementById('newPostBtn').addEventListener('click', () => oeffneModal(null));
     document.getElementById('cancelBtn').addEventListener('click', schliesseModal);
 
@@ -452,6 +474,7 @@
         });
       }
 
+      zeigeBskyZaehler();
       modalOverlay.classList.add('is-open');
     }
 
@@ -463,6 +486,26 @@
       const d = new Date(iso);
       const pad = n => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Bluesky nimmt Bilder nur bis 1 MB: groessere als JPEG verkleinern.
+    async function fuerBluesky(datei){
+      if (datei.size <= 1000000) return datei;
+      const bild = await createImageBitmap(datei);
+      const canvas = document.createElement('canvas');
+      let faktor = Math.min(1, 2000 / Math.max(bild.width, bild.height));
+      let blob;
+      do {
+        canvas.width = Math.round(bild.width * faktor);
+        canvas.height = Math.round(bild.height * faktor);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bild, 0, 0, canvas.width, canvas.height);
+        blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.88));
+        faktor *= 0.85;
+      } while (blob.size > 1000000);
+      return new File([blob], datei.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
     }
 
     postForm.addEventListener('submit', async (e) => {
@@ -480,6 +523,7 @@
 
       if (!text) { modalMsg.textContent = 'Text fehlt.'; return; }
       if (plattformen.length === 0) { modalMsg.textContent = 'Mindestens eine Plattform wählen.'; return; }
+      if (plattformen.includes('bluesky') && bskyLaenge(text) > 300) { modalMsg.textContent = 'Für Bluesky höchstens 300 Zeichen.'; return; }
       if (status === 'geplant' && !geplantAmRaw) { modalMsg.textContent = 'Für „Geplant" ein Datum/Uhrzeit angeben.'; return; }
 
       const formData = new FormData();
@@ -490,11 +534,13 @@
       formData.append('notiz', notiz);
       formData.append('format', format);
       formData.append('bildidee', bildidee);
-      Array.from(dateien).forEach(f => formData.append('medien', f));
 
       saveBtn.disabled = true;
       saveBtn.textContent = 'Speichert …';
       try {
+        for (const f of Array.from(dateien)) {
+          formData.append('medien', plattformen.includes('bluesky') ? await fuerBluesky(f) : f);
+        }
         if (bearbeitetId) {
           await pb.collection('social_posts').update(bearbeitetId, formData);
         } else {
@@ -564,6 +610,10 @@
           if ((b.plattformen || []).includes('linkedin') && b.text.length > 3000) {
             fehler.push(`Beitrag ${nr}: Text ist für LinkedIn zu lang (${b.text.length}/3000 Zeichen).`);
           }
+        }
+
+        if (typeof b.text === 'string' && (b.plattformen || []).includes('bluesky') && bskyLaenge(b.text.trim()) > 300) {
+          fehler.push(`Beitrag ${nr}: Text ist für Bluesky zu lang (${bskyLaenge(b.text.trim())}/300 Zeichen).`);
         }
 
         if (typeof b.bildidee !== 'string' || b.bildidee.trim() === '') {

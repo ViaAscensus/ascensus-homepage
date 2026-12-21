@@ -195,7 +195,7 @@ Sprachen) nennt Kraftwerk im Abschnitt „Trainingsbuch und Fitness-Tests“.
 ## Social-Media-Planer
 
 `social-planer.html` ist Patricks eigenes Werkzeug zum Planen und Veröffentlichen
-von Instagram-, Facebook- und LinkedIn-Beiträgen – kein Kundenfeature, deshalb
+von Instagram-, Facebook-, LinkedIn- und Bluesky-Beiträgen – kein Kundenfeature, deshalb
 nicht in der öffentlichen Navigation oder im Mitglieder-Dashboard verlinkt und
 auf `patrick@ascensus.fit` beschränkt. Die Seite legt Entwürfe in der (noch
 anzulegenden) PocketBase-Collection `social_posts` ab; das tatsächliche
