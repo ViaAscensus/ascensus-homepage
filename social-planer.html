@@ -312,8 +312,11 @@
     }
 
     // Bluesky zaehlt sichtbare Zeichen, ein Emoji ist also ein Zeichen.
+    // n8n haengt jedem Bluesky-Beitrag diese Zeile mit verlinkten Woertern an, sie zaehlt mit.
+    const BSKY_SCHLUSS = 'Mehr Infos · Erstgespräch';
     function bskyLaenge(text){
-      return Intl.Segmenter ? [...new Intl.Segmenter('de').segment(text)].length : [...text].length;
+      const voll = text ? text + '\n\n' + BSKY_SCHLUSS : BSKY_SCHLUSS;
+      return Intl.Segmenter ? [...new Intl.Segmenter('de').segment(voll)].length : [...voll].length;
     }
 
     async function ladeBeitraege(){
@@ -438,7 +441,7 @@
       const an = postForm.querySelector('input[value="bluesky"]').checked;
       const n = bskyLaenge(document.getElementById('fText').value.trim());
       box.style.display = an ? 'block' : 'none';
-      box.textContent = `Bluesky: ${n}/300 Zeichen`;
+      box.textContent = `Bluesky: ${n}/300 Zeichen, inklusive Schlusszeile „${BSKY_SCHLUSS}“`;
       box.style.color = n > 300 ? 'var(--error)' : '';
     }
     postForm.addEventListener('input', zeigeBskyZaehler);
