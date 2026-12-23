@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Waage sagt nicht alles – ASCENSUS Wissen</title>
+<meta name="description" content="Warum Dein Gewicht schwankt, wie Du sinnvoll wiegst und woran Du Fortschritt auch ohne Waage erkennst.">
+<link rel="canonical" href="https://ascensus.fit/wissen-waage.html">
+<link rel="icon" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Die Waage sagt nicht alles">
+<meta property="og:description" content="Warum Dein Gewicht schwankt, wie Du sinnvoll wiegst und woran Du Fortschritt auch ohne Waage erkennst.">
+<meta property="og:image" content="https://ascensus.fit/wissen-waage-og.png">
+<meta property="og:url" content="https://ascensus.fit/wissen-waage.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Die Waage sagt nicht alles",
+  "description": "Warum Dein Gewicht schwankt, wie Du sinnvoll wiegst und woran Du Fortschritt auch ohne Waage erkennst.",
+  "image": "https://ascensus.fit/wissen-waage-og.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "de-DE",
+  "mainEntityOfPage": "https://ascensus.fit/wissen-waage.html",
+  "author": {
+    "@type": "Person",
+    "name": "Patrick Spengler",
+    "jobTitle": "Zertifizierter Ernährungsberater (B-Lizenz)",
+    "url": "https://ascensus.fit"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ASCENSUS",
+    "logo": { "@type": "ImageObject", "url": "https://ascensus.fit/logo-wordmark.png" }
+  }
+}
+</script>
+<link rel="stylesheet" href="ascensus.css">
+<script src="ascensus.js" defer></script>
+<style>
+:root{
+  --olive:#556B4E;
+  --olive-dark:#3E5039;
+  --sand:#B59A5D;
+  --offwhite:#F5F3EE;
+  --paper:#FFFFFF;
+  --ink:#232323;
+  --ink-60:rgba(35,35,35,.68);
+  --ink-40:rgba(35,35,35,.45);
+  --line:rgba(85,107,78,.18);
+  --maxw:1140px;
+  --read:720px;
+  --gut:clamp(1.5rem,5vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--offwhite);
+  color:var(--ink);
+  font-family:'Inter','Inter var',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:17px;line-height:1.55;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+.eyebrow{
+  font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--sand);margin-bottom:1.1rem;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+.read{max-width:calc(var(--read) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
+
+/* ---------- Header ---------- */
+
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.92rem 1.7rem;border:1px solid var(--olive);
+  background:var(--olive);color:var(--offwhite);
+  font-size:.79rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:background .25s,color .25s,transform .25s;
+}
+.btn:hover{background:var(--olive-dark);border-color:var(--olive-dark);transform:translateY(-2px)}
+.btn-sm{padding:.66rem 1.2rem;font-size:.72rem}
+
+/* ---------- Artikel-Kopf ---------- */
+.art-head{padding:clamp(3.5rem,8vw,6rem) 0 2.2rem}
+.crumb{
+  display:inline-block;margin-bottom:1.8rem;
+  font-size:.74rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-40);text-decoration:none;transition:color .2s;
+}
+.crumb:hover{color:var(--olive)}
+.art-head-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.8rem}
+.art-head-top .crumb{margin-bottom:0}
+.lang-switch{font-size:.74rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-40)}
+.lang-switch a{color:var(--ink-40);text-decoration:none;transition:color .2s}
+.lang-switch a:hover{color:var(--olive)}
+.lang-switch .cur{color:var(--olive)}
+.art-head h1{
+  font-size:clamp(1.45rem,4.2vw,2.6rem);
+  font-weight:300;letter-spacing:.03em;text-transform:uppercase;
+  line-height:1.15;color:var(--olive);
+  overflow-wrap:break-word;hyphens:manual;
+}
+.art-lead{
+  margin-top:1.4rem;font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.6;color:var(--ink-60);
+}
+.art-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;
+  margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line);
+  font-size:.84rem;color:var(--ink-60);
+}
+.art-author{display:flex;align-items:center;gap:.75rem}
+.art-author img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.art-author strong{display:block;color:var(--ink);font-weight:600;font-size:.88rem}
+.art-meta .dot{color:var(--sand)}
+
+/* ---------- Das Wichtigste in Kürze ---------- */
+.tldr{
+  background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--sand);
+  padding:1.7rem 1.8rem;margin:1rem 0 3rem;
+}
+.tldr h2{
+  font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sand);margin:0 0 1rem;
+}
+.tldr ul{list-style:none}
+.tldr li{
+  position:relative;padding-left:1.6rem;margin-bottom:.7rem;line-height:1.5;
+}
+.tldr li:last-child{margin-bottom:0}
+.tldr li::before{
+  content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--olive);
+}
+
+/* ---------- Fließtext ---------- */
+.prose{padding-bottom:1rem}
+.prose h2{
+  font-size:clamp(1.12rem,2.4vw,1.35rem);font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--olive);line-height:1.25;
+  margin:3rem 0 1.1rem;
+}
+.prose h2 .num{color:var(--sand);font-weight:500;margin-right:.6rem}
+.prose h3{
+  font-size:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--olive);margin:2rem 0 .7rem;
+}
+.prose p{margin-bottom:1.15rem;line-height:1.72}
+.prose ul,.prose ol{margin:0 0 1.3rem 0;padding-left:0;list-style:none}
+.prose li{position:relative;padding-left:1.6rem;margin-bottom:.65rem;line-height:1.6}
+.prose ul li::before{
+  content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--sand);
+}
+.prose ol{counter-reset:n}
+.prose ol li{counter-increment:n}
+.prose ol li::before{
+  content:counter(n);position:absolute;left:0;top:0;
+  font-weight:600;color:var(--sand);font-size:.95rem;
+}
+.prose strong{font-weight:600}
+.prose a{color:var(--olive);text-decoration-color:rgba(85,107,78,.4);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:var(--olive)}
+
+/* Merkkasten innerhalb des Textes (optional) */
+.note{
+  background:rgba(85,107,78,.07);padding:1.2rem 1.4rem;margin:1.6rem 0;
+  font-size:.96rem;line-height:1.6;
+}
+.note strong{color:var(--olive)}
+
+/* Tabellen (optional) */
+.table-wrap{overflow-x:auto;margin:1.2rem 0 1.4rem;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--paper)}
+.prose th,.prose td{padding:.6rem .55rem;text-align:center;border-bottom:1px solid var(--line)}
+.prose thead th{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.prose tbody th{text-align:left;font-weight:600;color:var(--ink-60);white-space:nowrap}
+.prose td:last-child{color:var(--olive)}
+@media(max-width:520px){.prose table{font-size:.76rem}.prose th,.prose td{padding:.5rem .2rem}.prose thead th{font-size:.64rem;letter-spacing:.02em}}
+
+/* ---------- Die ASCENSUS-Sicht ---------- */
+.view{
+  background:var(--olive);color:var(--offwhite);
+  padding:2.2rem 2rem;margin:3rem 0 1rem;position:relative;
+}
+.view .eyebrow{color:var(--sand);margin-bottom:.9rem}
+.view p{color:rgba(245,243,238,.92);line-height:1.7;margin-bottom:1rem}
+.view .more-links{font-size:.92rem;margin-top:1.2rem;margin-bottom:0}
+.view .more-links a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.view .sign{
+  display:flex;align-items:center;gap:.8rem;margin-top:1.6rem;padding-top:1.2rem;
+  border-top:1px solid rgba(245,243,238,.2);font-size:.84rem;color:rgba(245,243,238,.7);
+}
+.view .sign img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+
+/* ---------- Quellen & Hinweis ---------- */
+.sources{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.sources h2{
+  font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-60);margin-bottom:1rem;
+}
+.sources ol{padding-left:1.2rem;font-size:.84rem;color:var(--ink-60);line-height:1.55}
+.sources li{margin-bottom:.55rem;word-break:break-word}
+.sources a{color:var(--ink-60)}
+.disclaimer{margin-top:1.4rem;font-size:.8rem;color:var(--ink-40);line-height:1.55}
+
+/* ---------- Erstgespräch-Hinweis ---------- */
+.cta-big{text-align:center;margin:2rem 0 0}
+.cta-big .btn{display:block;width:100%;max-width:520px;margin:0 auto;padding:1.25rem 1.5rem;font-size:.95rem;text-align:center}
+.call-mini{
+  background:var(--paper);border:1px solid var(--line);
+  padding:2rem 1.8rem;margin:3.5rem 0 1rem;display:flex;flex-wrap:wrap;gap:1.4rem;
+  align-items:center;justify-content:space-between;
+}
+.call-mini p{margin:0;max-width:40ch;color:var(--ink-60)}
+.call-mini p strong{display:block;color:var(--olive);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem}
+.call-mini .btn{flex-shrink:0}
+
+.back{padding:1.5rem 0 5rem}
+.back a{
+  font-size:.78rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--olive);text-decoration:none;
+}
+.back a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Weitere Beiträge (ab ca. 8–10 Artikeln aktivieren) ---------- */
+.more{background:var(--paper);border-top:1px solid var(--line);padding:4rem 0}
+.more h2{
+  font-size:1.1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:1.8rem;
+}
+.more-grid{display:grid;gap:1.2rem}
+@media(min-width:800px){.more-grid{grid-template-columns:repeat(3,1fr)}}
+.more-grid a{
+  display:block;padding:1.4rem;border:1px solid var(--line);background:var(--offwhite);
+  text-decoration:none;transition:transform .25s,box-shadow .25s;
+}
+.more-grid a:hover{transform:translateY(-3px);box-shadow:0 12px 32px -20px rgba(35,35,35,.35)}
+.more-grid .cat{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.more-grid h3{font-size:.98rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--olive);margin-top:.5rem;line-height:1.35}
+
+/* ---------- Footer ---------- */
+
+/* Lesefortschritt */
+/* ---------- Abwechslung für lange Beiträge ---------- */
+html,body{overflow-x:clip}
+.read h2[id]{scroll-margin-top:8.5rem}
+.toc{position:sticky;top:var(--hh,64px);z-index:30;background:rgba(245,243,238,.94);backdrop-filter:blur(8px);
+  display:flex;gap:.5rem;overflow-x:auto;padding:.7rem 0;margin:-1rem 0 1.5rem;border-bottom:1px solid var(--line);scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  color:var(--ink-60);padding:.5rem .85rem;border:1px solid var(--line);background:var(--paper);transition:background .2s,color .2s,border-color .2s}
+.toc a .n{color:var(--sand);margin-right:.4rem}
+.toc a.is-on{background:var(--olive);border-color:var(--olive);color:var(--offwhite)}
+.toc a.is-on .n{color:var(--sand)}
+.band{position:relative;left:50%;width:100vw;margin:2.8rem 0 2.8rem -50vw;padding:2.6rem 0}
+.band-in{max-width:calc(var(--read) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
+.band-sand{background:rgba(181,154,93,.15)}
+.band h3:first-child{margin-top:0}
+.band p:last-child,.band ul:last-child{margin-bottom:0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1.6rem 0 2rem}
+@media(min-width:620px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--sand);padding:1.1rem .95rem 1rem}
+.fact b{display:block;font-size:2.1rem;font-weight:300;color:var(--olive);line-height:1;letter-spacing:.01em}
+.fact span{display:block;margin-top:.55rem;font-size:.78rem;line-height:1.35;color:var(--ink-60)}
+.callout{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--olive);padding:1.6rem 1.5rem 1.2rem;margin:2.4rem 0}
+.callout h3{margin-top:0!important}
+.prose ul.cards{display:grid;gap:.8rem;grid-template-columns:1fr;margin:1.4rem 0 1.8rem}
+@media(min-width:620px){.prose ul.cards{grid-template-columns:1fr 1fr}}
+.prose ul.cards li{margin:0;padding:1.1rem 1.1rem 1.1rem 1.1rem;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--sand);font-size:.95rem;line-height:1.55}
+.prose ul.cards li::before{display:none}
+.prose ul.cards li strong{display:block;margin-bottom:.35rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.start{background:rgba(85,107,78,.09);border-left:3px solid var(--olive);padding:1.2rem 1.4rem;margin:1.8rem 0}
+.start p{margin:0!important}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:var(--sand);z-index:60}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- Nerd-Boxen (aufklappbar) ---------- */
+.nerd{margin:1.4rem 0 1.8rem;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--sand)}
+.nerd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;padding:.95rem 3rem .95rem 1.1rem;position:relative;
+  font-size:.9rem;font-weight:600;line-height:1.35;color:var(--olive)}
+.nerd summary::-webkit-details-marker{display:none}
+.nerd summary::after{content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);font-size:1.4rem;font-weight:300;color:var(--sand);line-height:1}
+.nerd[open] summary::after{content:"–"}
+.nerd summary:hover{background:rgba(85,107,78,.05)}
+.nerd-tag{flex:none;font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);border:1px solid var(--sand);padding:.2rem .5rem}
+.nerd-body{padding:.2rem 1.2rem 1.1rem 1.1rem;font-size:.92rem;line-height:1.65;color:var(--ink-60)}
+.nerd-body p{margin:0 0 .85rem!important;line-height:1.65!important}
+.nerd-body p:last-child{margin-bottom:0!important}
+.nerd-body a{color:var(--olive)}
+.nerd-body h4{margin:1.3rem 0 .45rem;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.nerd-body h4:first-child{margin-top:.2rem}
+.prose li .nerd{margin:.9rem 0 .3rem}
+.sources li:target{background:rgba(181,154,93,.18)}
+.sources li{scroll-margin-top:7rem}
+</style>
+
+<!-- 1) Google Consent Mode v2 -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+</script>
+
+<!-- 2) Klaro Consent-Manager (self-hosted) -->
+<link rel="stylesheet" href="klaro.css" />
+<link rel="stylesheet" href="ascensus-klaro-theme.css" />
+<script src="klaro-config.js"></script>
+<script defer src="klaro.js"></script>
+
+<!-- 3) Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P1LWRZXTMS"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-P1LWRZXTMS');
+  gtag('config', 'AW-18465350303');
+</script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="asc-header" id="hdr" data-asc-header>
+  <div class="asc-header-inner">
+    <a class="asc-header-logo" href="index.html" aria-label="ASCENSUS Startseite"><img src="logo-wordmark.png" alt="ASCENSUS"></a>
+    <nav class="asc-header-nav" id="asc-nav" aria-label="Hauptnavigation">
+      <a class="asc-navlink" href="index.html#ansatz">Ansatz</a>
+      <a class="asc-navlink" href="index.html#ablauf">Ablauf</a>
+      <a class="asc-navlink" href="pakete.html">Pakete</a>
+      <a class="asc-navlink is-active" aria-current="page" href="wissen.html">Wissen</a>
+      <a class="asc-navlink" href="index.html#faq">FAQ</a>
+      <a class="asc-navlink" href="index.html#kontakt">Kontakt</a>
+      <a class="asc-btn asc-btn-primary asc-nav-cta" href="https://cal.meetergo.com/ascensus/erstgesprach" target="_blank" rel="noopener" onclick="gtag('event', 'erstgespraech_klick');">Kostenloses Erstgespräch</a>
+    </nav>
+    <div class="asc-header-actions">
+      <a class="asc-btn asc-btn-primary" href="https://cal.meetergo.com/ascensus/erstgesprach" target="_blank" rel="noopener" onclick="gtag('event', 'erstgespraech_klick');">Erstgespräch</a>
+      <button class="asc-menu-btn" type="button" aria-expanded="false" aria-controls="asc-nav" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<article>
+
+  <!-- ============ KOPF ============ -->
+  <div class="art-head">
+    <div class="read">
+      <div class="art-head-top">
+        <a class="crumb" href="wissen.html">← Wissen</a>
+      </div>
+      <p class="eyebrow">Alltag</p>
+      <h1>Die Waage sagt nicht alles</h1>
+      <p class="art-lead">Gestern leichter, heute schwerer: Das heißt noch lange nicht, dass etwas schiefläuft. So kannst Du die Zahl auf der Waage gelassener einordnen.</p>
+      <div class="art-meta">
+        <div class="art-author">
+          <img src="patrick-warm.jpg" alt="Patrick Spengler" width="40" height="40">
+          <div><strong>Patrick Spengler</strong>Zertifizierter Ernährungsberater (B-Lizenz)</div>
+        </div>
+        <span><time datetime="2026-12-23">23. Dezember 2026</time> <span class="dot">·</span> 4 Min. Lesezeit</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="read">
+
+    <div class="prose">
+
+      <!-- ============ 1 · WORUM ES GEHT ============ -->
+      <h2 id="s1"><span class="num">01</span>Worum es geht</h2>
+      <p>Kennst Du das? Du achtest ein paar Tage gut auf Dich, stellst Dich auf die Waage und die Zahl ist höher als vorher. Schnell entsteht das Gefühl, alles sei umsonst gewesen.</p>
+      <p>Dabei misst die Waage nur, was Du in diesem Moment insgesamt wiegst. Dazu gehören auch Wasser, Speisen und Getränke im Verdauungstrakt und gespeicherte Kohlenhydrate. Die gute Nachricht: Wenn Du das weißt, kannst Du die Zahl ruhiger lesen, ganz ohne Verbote.</p>
+      <p>Wenn Dich das Wiegen belastet: Du musst Dich nicht wiegen, und Du kannst Dir Unterstützung holen, zum Beispiel ärztlich oder psychotherapeutisch.</p>
+
+    </div>
+
+    <!-- ============ DAS WICHTIGSTE IN KÜRZE ============ -->
+    <aside class="tldr" aria-labelledby="tldr-h">
+      <h2 id="tldr-h">Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Dein Gewicht schwankt ganz normal, zum Beispiel durch Essen, Trinken, Wasser oder Wochenende, bei manchen Frauen auch mit dem Zyklus.</li>
+        <li>Zum Verfolgen reicht aus ASCENSUS-Sicht einmal pro Woche, unter möglichst gleichen Bedingungen.</li>
+        <li>Auch Umfänge, Kraft, Kleidung und Befinden können Dir Fortschritt anzeigen.</li>
+      </ul>
+    </aside>
+
+    <nav class="toc" aria-label="In diesem Beitrag" id="toc">
+      <a href="#s1"><span class="n">01</span>Worum es geht</a>
+      <a href="#s2"><span class="n">02</span>Wissenschaft</a>
+      <a href="#s3"><span class="n">03</span>Umsetzen</a>
+      <a href="#src-h">Quellen</a>
+    </nav>
+
+    <div class="prose">
+
+      <!-- ============ 2 · WAS DIE WISSENSCHAFT SAGT ============ -->
+      <h2 id="s2"><span class="num">02</span>Was die Wissenschaft sagt</h2>
+      <h3>Warum das Gewicht schwankt</h3>
+      <p>Kohlenhydrate speichert Dein Körper in Muskeln und Leber als Glykogen. Im Muskel wird dabei pro Gramm mindestens etwa 3 Gramm Wasser mit eingelagert. Das zeigt eine kleine Studie mit neun ausdauertrainierten Männern, gemessen nach Belastung in Hitze. Volle oder leere Speicher können sich deshalb auf der Waage bemerkbar machen.</p>
+      <p>Auch über zwei Wochen ist eine Veränderung nicht automatisch Fett. In einer Auswertung mit 46 Erwachsenen im normalen Alltag ging sie zum größten Teil auf die sogenannte fettfreie Masse zurück. Dazu zählen unter anderem Wasser, Eiweiß und Glykogen.</p>
+      <p>Die Woche hat oft einen eigenen Rhythmus. Bei 1.421 Menschen, die nach einer Abnahme ihr Gewicht halten wollten, lag es am Wochenanfang höher und sank bis Freitag. Die Schwankung betrug im Schnitt 0,35 %. Als Rechenbeispiel: Bei 70 kg sind das rund 250 g. Im Einzelfall kann es mehr oder weniger sein.</p>
+      <p>Passend zum Jahreswechsel: In derselben Untersuchung stieg das Gewicht über Weihnachten im Schnitt um 1,35 %, bei 70 kg also knapp 1 kg (Rechenbeispiel). In den Monaten danach ging das nicht vollständig zurück. Die Zahl gilt für Menschen, die zuvor abgenommen hatten, und lässt sich nicht einfach auf alle übertragen.</p>
+      <p>Auch der Zyklus kann eine Rolle spielen. In einer Studie mit 42 Frauen zwischen 19 und 35 Jahren lag das Gewicht zu Beginn der Periode rund ein halbes Kilo höher als etwa eine Woche später, vor allem durch Wasser. Frauen mit Medikamenten, die Zyklus oder Wasserhaushalt beeinflussen können, waren ausgeschlossen. Die Studienlage ist nicht einheitlich: Die meisten früheren Untersuchungen fanden laut den Forschenden keine solchen Unterschiede. Wie sich die Körperzusammensetzung später im Leben verändern kann, liest Du in <a href="wissen-vor-den-wechseljahren.html">Vor den Wechseljahren</a>.</p>
+      <h3>Wie oft wiegen?</h3>
+      <p>Eine Übersichtsarbeit mit 17 Studien fand: Regelmäßiges Wiegen ging mit mehr Gewichtsverlust einher. Eine ideale Häufigkeit ließ sich daraus nicht ableiten. Eine Meta-Analyse sah keinen deutlichen Unterschied zwischen Abnehmprogrammen mit täglichem und mit wöchentlichem Wiegen. In einer Auswertung mit 47 Erwachsenen mit Übergewicht nahmen dagegen diejenigen, die sich über sechs Monate täglich wogen, mehr ab als die übrigen, die sich im Schnitt immerhin an gut 5 Tagen pro Woche wogen. Weil die Häufigkeit nicht zugelost war, bleibt offen, ob das Wiegen selbst der Grund war. Wiegen allein, ohne weitere Unterstützung, ist als Abnehmstrategie bisher nicht belegt.</p>
+      <p>Und die Psyche? Eine Meta-Analyse fand überwiegend keine nachteiligen Zusammenhänge. Es gab aber einen kleinen negativen Zusammenhang mit dem seelischen Befinden, etwa dem Selbstwert. Und das Bild ist nicht für alle gleich: Ungünstiger fiel es unter anderem bei Jüngeren und bei Normalgewichtigen aus, bei Jüngeren etwa mit Blick auf das Essverhalten. Menschen mit Essstörungen waren nicht einbezogen, über sie sagt die Auswertung nichts. Für Dich zählt deshalb, wie es Dir damit geht.</p>
+      <h3>Umfänge</h3>
+      <p>Ein Konsenspapier internationaler Fachleute hält fest: Durch Bewegung oder Ernährungsumstellung kann der Taillenumfang sinken, auch wenn sich das Gewicht nicht verändert.</p>
+      <h3>Körperfettwaagen</h3>
+      <p>Sie schätzen die Körperzusammensetzung über einen schwachen Stromfluss. In einer Studie mit drei Modellen und rund 50 Patientinnen und Patienten je Gerät traf die Waage das Gewicht gut. Beim Körperfett wich sie im mittleren Wert aber um etwa 2 bis 4,5 kg von einer genaueren Röntgenmessung (DXA) ab. Ob solche Geräte Veränderungen bei derselben Person zuverlässig anzeigen, wurde dort nicht geprüft.</p>
+      <p><strong>Zur Einordnung:</strong> Viele Daten stammen von Menschen mit Übergewicht oder in Abnehmprogrammen. Die Zahlen sind Durchschnittswerte und keine Vorhersage für Dich.</p>
+
+      <!-- ============ 3 · SO KÖNNTEST DU ES UMSETZEN ============ -->
+      <h2 id="s3"><span class="num">03</span>So könntest Du es umsetzen</h2>
+      <p><strong>Wiegen (ASCENSUS-Empfehlung):</strong> Zum grundsätzlichen Verfolgen und Vergleichen reicht einmal pro Woche. Du könntest dafür denselben Wochentag, dieselbe Uhrzeit, dieselbe Waage und ähnliche Umstände wählen, zum Beispiel morgens nach der Toilette und vor dem Frühstück. Auch dann kann ein einzelner Wert ausreißen. Schau deshalb auf den Verlauf über mehrere Wochen.</p>
+      <p><em>Randnotiz:</em> Wenn Du den Kalorienverbrauch Deiner Sportuhr mit dem Gewichtsverlauf abgleichen möchtest, braucht es vorübergehend mehr Messungen. Mehr dazu in <a href="wissen-sportuhr-kalorien.html">Sportuhr und Kalorien</a>.</p>
+      <p><strong>Weitere Zeichen für Fortschritt.</strong> Das sind Anzeichen aus dem Alltag, die Du für Dich beobachten kannst:</p>
+      <ul>
+        <li><strong>Taille:</strong> alle paar Wochen messen, locker ausgeatmet, in der Mitte zwischen unterster Rippe und Oberkante des Beckenknochens</li>
+        <li><strong>Kleidung:</strong> Wie sitzt Deine Lieblingshose?</li>
+        <li><strong>Kraft:</strong> Schaffst Du mehr Wiederholungen oder Gewicht? Mehr dazu in <a href="wissen-krafttraining-abnehmen.html">Krafttraining beim Abnehmen</a>.</li>
+        <li><strong>Energie und Befinden:</strong> Wie kommst Du durch den Tag, wie fühlst Du Dich?</li>
+      </ul>
+      <p><strong>Wann zum Arzt?</strong> Verändert sich Dein Gewicht deutlich, schnell oder ohne erkennbaren Grund, lass das bitte ärztlich abklären.</p>
+      <div class="start"><p><strong>Dein Einstieg:</strong> Such Dir ein Zeichen neben der Waage aus, zum Beispiel eine Hose, und notiere heute kurz, wie sie sitzt.</p></div>
+
+    </div>
+
+    <!-- ============ DIE ASCENSUS-SICHT ============ -->
+    <section class="view" aria-label="Die ASCENSUS-Sicht">
+      <p class="eyebrow">Die ASCENSUS-Sicht</p>
+      <p>Eine Zahl allein erzählt mir wenig über Dich. Mich interessiert, was in Deinem Alltag passiert: wie Du isst, schläfst, Dich bewegst und wie es Dir geht. Gemeinsam schauen wir, welche Zeichen für Dich sinnvoll sind, mit oder ohne Waage und ohne Verbotsliste. Wenn Du magst, lernen wir uns in einem kostenlosen Erstgespräch kennen.</p>
+      <div class="sign">
+        <img src="patrick-warm.jpg" alt="" width="40" height="40">
+        <span>Patrick Spengler · ASCENSUS</span>
+      </div>
+    </section>
+
+    <!-- ============ QUELLEN & ERSTGESPRÄCH ============ -->
+    <section class="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Quellen</h2>
+      <ol>
+        <li id="q1">Turicchi J, O'Driscoll R, Horgan G, Duarte C, Palmeira AL, Larsen SC, Heitmann BL, Stubbs J (2020). Weekly, seasonal and holiday body weight fluctuation patterns among individuals engaged in a European multi-centre behavioural weight loss maintenance intervention. PLOS One 15(4): e0232152. <a href="https://doi.org/10.1371/journal.pone.0232152" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0232152</a></li>
+        <li id="q2">Bhutani S, Kahn E, Tasali E, Schoeller DA (2017). Composition of two-week change in body weight under unrestricted free-living conditions. Physiological Reports 5(13): e13336. <a href="https://doi.org/10.14814/phy2.13336" target="_blank" rel="noopener">https://doi.org/10.14814/phy2.13336</a></li>
+        <li id="q3">Fernández-Elías VE, Ortega JF, Nelson RK, Mora-Rodriguez R (2015). Relationship between muscle water and glycogen recovery after prolonged exercise in the heat in humans. European Journal of Applied Physiology 115(9): 1919–1926. <a href="https://doi.org/10.1007/s00421-015-3175-z" target="_blank" rel="noopener">https://doi.org/10.1007/s00421-015-3175-z</a></li>
+        <li id="q4">Kanellakis S, Skoufas E, Simitsopoulou E, Migdanis A, Migdanis I, Prelorentzou T, Louka A, Moschonis G, Bountouvi E, Androutsos O (2023). Changes in body weight and body composition during the menstrual cycle. American Journal of Human Biology 35(11): e23951. <a href="https://doi.org/10.1002/ajhb.23951" target="_blank" rel="noopener">https://doi.org/10.1002/ajhb.23951</a></li>
+        <li id="q5">Zheng Y, Klem ML, Sereika SM, Danford CA, Ewing LJ, Burke LE (2015). Self-weighing in weight management: a systematic literature review. Obesity 23(2): 256–265. <a href="https://doi.org/10.1002/oby.20946" target="_blank" rel="noopener">https://doi.org/10.1002/oby.20946</a></li>
+        <li id="q6">Madigan CD, Daley AJ, Lewis AL, Aveyard P, Jolly K (2015). Is self-weighing an effective tool for weight loss: a systematic literature review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity 12: 104. <a href="https://doi.org/10.1186/s12966-015-0267-4" target="_blank" rel="noopener">https://doi.org/10.1186/s12966-015-0267-4</a> (Korrektur 2016, 13: 42: <a href="https://doi.org/10.1186/s12966-016-0366-x" target="_blank" rel="noopener">https://doi.org/10.1186/s12966-016-0366-x</a>)</li>
+        <li id="q7">Steinberg DM, Bennett GG, Askew S, Tate DF (2015). Weighing every day matters: daily weighing improves weight loss and adoption of weight control behaviors. Journal of the Academy of Nutrition and Dietetics 115(4): 511–518. <a href="https://doi.org/10.1016/j.jand.2014.12.011" target="_blank" rel="noopener">https://doi.org/10.1016/j.jand.2014.12.011</a></li>
+        <li id="q8">Benn Y, Webb TL, Chang BPI, Harkin B (2016). What is the psychological impact of self-weighing? A meta-analysis. Health Psychology Review 10(2): 187–203. <a href="https://doi.org/10.1080/17437199.2016.1138871" target="_blank" rel="noopener">https://doi.org/10.1080/17437199.2016.1138871</a></li>
+        <li id="q9">Ross R, Neeland IJ, Yamashita S, Shai I, Seidell J, Magni P, Santos RD, Arsenault B, Cuevas A, Hu FB, Griffin BA, Zambon A, Barter P, Fruchart JC, Eckel RH, Matsuzawa Y, Després JP (2020). Waist circumference as a vital sign in clinical practice: a Consensus Statement from the IAS and ICCR Working Group on Visceral Obesity. Nature Reviews Endocrinology 16(3): 177–189. <a href="https://doi.org/10.1038/s41574-019-0310-7" target="_blank" rel="noopener">https://doi.org/10.1038/s41574-019-0310-7</a></li>
+        <li id="q10">Frija-Masson J, Mullaert J, Vidal-Petiot E, Pons-Kerjean N, Flamant M, d'Ortho MP (2021). Accuracy of smart scales on weight and body composition: observational study. JMIR mHealth and uHealth 9(4): e22487. <a href="https://doi.org/10.2196/22487" target="_blank" rel="noopener">https://doi.org/10.2196/22487</a></li>
+      </ol>
+      <p class="disclaimer">
+        Dieser Beitrag dient der allgemeinen Information und ersetzt keine individuelle
+        ärztliche oder therapeutische Beratung. Bei Vorerkrankungen sprich Änderungen
+        Deiner Ernährung bitte mit Deinem Arzt oder Deiner Ärztin ab.
+      </p>
+    </section>
+
+    <div class="call-mini">
+      <p><strong>Wie sieht das bei Dir aus?</strong>
+        In einem kostenlosen 30-minütigen Erstgespräch schauen wir gemeinsam auf Deinen Alltag — ohne Verkaufsdruck.</p>
+      <a class="btn" href="https://cal.meetergo.com/ascensus/erstgesprach" target="_blank" rel="noopener" onclick="gtag('event', 'erstgespraech_klick');">Erstgespräch buchen</a>
+    </div>
+
+    <div class="back"><a href="wissen.html">← Alle Beiträge</a></div>
+  </div>
+</article>
+</main>
+
+
+<footer class="asc-footer">
+  <div class="asc-footer-inner">
+    <div class="asc-footer-grid">
+      <div class="asc-footer-brand">
+        <img src="bildmarke-weiss.png" alt="" aria-hidden="true">
+        <div>
+          <div class="asc-footer-name">Ascensus</div>
+          <div class="asc-footer-desc">Ernährungs- &amp; Laufcoaching · Frankfurt am Main</div>
+          <div class="asc-footer-slogan">Echt · Fundiert · Nachhaltig</div>
+        </div>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="mailto:patrick@ascensus.fit">patrick@ascensus.fit</a></li>
+          <li><a href="https://wa.me/4915679810556" target="_blank" rel="noopener">WhatsApp +49 156 798 105 56</a></li>
+          <li><a href="https://instagram.com/via_ascensus" target="_blank" rel="noopener">Instagram @via_ascensus</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="widerruf.html">Widerruf</a></li>
+          <li><a href="datenschutz.html" data-asc-consent>Datenschutzeinstellungen</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="asc-footer-bottom">
+      <span>© <span id="yr" data-asc-year>2026</span> ASCENSUS · Patrick Spengler</span>
+      <a href="mitglieder-login.html">Mitglieder-Login →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const hdr = document.getElementById('hdr');
+const bar = document.getElementById('progress');
+function onScroll(){
+  hdr.classList.toggle('scrolled', window.scrollY > 10);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0).toFixed(1) + '%';
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+<script>
+(function(){
+  var hdr=document.getElementById('hdr'), toc=document.getElementById('toc');
+  function hh(){ if(hdr) document.documentElement.style.setProperty('--hh', hdr.offsetHeight+'px'); }
+  hh(); window.addEventListener('resize',hh);
+  if(!toc) return;
+  var links=[].slice.call(toc.querySelectorAll('a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function on(){
+    var y=window.scrollY+(hdr?hdr.offsetHeight:64)+120, cur=-1;
+    targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top+window.scrollY<=y) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('is-on',i===cur); });
+    if(cur>-1){ var a=links[cur]; var l=a.offsetLeft-12; if(Math.abs(toc.scrollLeft-l)>40) toc.scrollTo({left:l,behavior:'smooth'}); }
+  }
+  window.addEventListener('scroll',on,{passive:true}); on();
+})();
+</script>
+
+</body>
+</html>
